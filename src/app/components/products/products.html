@@ -1,0 +1,40 @@
+<div class="products-container">
+  <header class="products-header">
+    <h1 class="page-title">Products</h1>
+    <span class="stats-badge">{{ products().length }} items</span>
+  </header>
+
+  @if (products().length > 0) {
+    <div class="products-grid">
+      @for (product of products(); track product.id) {
+        <article class="product-card" [routerLink]="['/dashboard/product-details', product.id]">
+          <div class="image-wrapper">
+            <img [src]="product.thumbnail" [alt]="product.title" class="product-thumbnail" loading="lazy" />
+          </div>
+
+          <div class="card-info">
+            <h2 class="product-title" [title]="product.title">{{ product.title }}</h2>
+            <p class="product-description">{{ product.description }}</p>
+            
+            <div class="price-stock-row">
+              <span class="price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+              <span class="stock-status" [class.out-of-stock]="product.stock === 0">
+                @if (product.stock === 0) {
+                  Out of stock
+                } @else if (product.stock <= 10) {
+                  Only {{ product.stock }} left
+                } @else {
+                  In stock
+                }
+              </span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No products available.</p>
+    </div>
+  }
+</div>

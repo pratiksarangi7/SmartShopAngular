@@ -1,0 +1,17 @@
+<div class="dashboard-layout">
+  <nav class="navbar">
+    <div class="navbar-left">
+      <span class="welcome-text">Hello, <strong>{{ firstName() }}</strong></span>
+    </div>
+    <div class="navbar-right">
+      <a routerLink="/dashboard/products" routerLinkActive="active" class="nav-item">Products</a>
+      <a routerLink="/dashboard/product-details/1" routerLinkActive="active" class="nav-item">Product Details</a>
+      <a routerLink="/dashboard/profile" routerLinkActive="active" class="nav-item">Profile</a>
+      <button (click)="logout()" class="logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,119 @@
+<div class="details-container">
+  <!-- Minimal Back Link -->
+  <div class="nav-bar">
+    <a routerLink="/dashboard/products" class="btn-back">
+      &larr; Back to Products
+    </a>
+  </div>
+
+  @if (currentProduct().id !== 0) {
+    <div class="product-detail-layout">
+      <!-- Left Column: Simple Image -->
+      <div class="image-section">
+        <div class="image-container">
+          <img [src]="currentProduct().thumbnail" [alt]="currentProduct().title" class="product-image" />
+        </div>
+      </div>
+
+      <!-- Right Column: Minimal Details -->
+      <div class="info-section">
+        @if (currentProduct().brand) {
+          <span class="brand-name">{{ currentProduct().brand }}</span>
+        }
+        <h1 class="product-title">{{ currentProduct().title }}</h1>
+        
+        <div class="meta-row">
+          <span class="category">{{ currentProduct().category | titlecase }}</span>
+          <span class="dot">&middot;</span>
+          <span class="rating">★ {{ currentProduct().rating }}</span>
+          <span class="dot">&middot;</span>
+          <span class="sku">SKU: {{ currentProduct().sku }}</span>
+        </div>
+
+        <div class="price-section">
+          <span class="price">{{ currentProduct().price | currency:'USD':'symbol':'1.2-2' }}</span>
+          @if (currentProduct().discountPercentage > 0) {
+            <span class="discount-percent">{{ currentProduct().discountPercentage }}% OFF</span>
+          }
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="description-section">
+          <p class="description-text">{{ currentProduct().description }}</p>
+        </div>
+
+        <!-- Minimal Specs Table -->
+        <div class="specs-section">
+          <h3 class="section-title">Details</h3>
+          <table class="specs-table">
+            <tbody>
+              <tr>
+                <td class="spec-label">Status</td>
+                <td class="spec-value">{{ currentProduct().availabilityStatus }} ({{ currentProduct().stock }} in stock)</td>
+              </tr>
+              @if (currentProduct().weight) {
+                <tr>
+                  <td class="spec-label">Weight</td>
+                  <td class="spec-value">{{ currentProduct().weight }}g</td>
+                </tr>
+              }
+              <tr>
+                <td class="spec-label">Dimensions</td>
+                <td class="spec-value">
+                  {{ currentProduct().dimensions.width }}w &times; 
+                  {{ currentProduct().dimensions.height }}h &times; 
+                  {{ currentProduct().dimensions.depth }}d cm
+                </td>
+              </tr>
+              @if (currentProduct().warrantyInformation) {
+                <tr>
+                  <td class="spec-label">Warranty</td>
+                  <td class="spec-value">{{ currentProduct().warrantyInformation }}</td>
+                </tr>
+              }
+              @if (currentProduct().shippingInformation) {
+                <tr>
+                  <td class="spec-label">Shipping</td>
+                  <td class="spec-value">{{ currentProduct().shippingInformation }}</td>
+                </tr>
+              }
+              @if (currentProduct().returnPolicy) {
+                <tr>
+                  <td class="spec-label">Returns</td>
+                  <td class="spec-value">{{ currentProduct().returnPolicy }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Reviews Section -->
+    <section class="reviews-section">
+      <h2 class="reviews-title">Reviews ({{ currentProduct().reviews.length }})</h2>
+      
+      @if (currentProduct().reviews && currentProduct().reviews.length > 0) {
+        <div class="reviews-list">
+          @for (review of currentProduct().reviews; track review.reviewerEmail) {
+            <div class="review-item">
+              <div class="review-meta">
+                <span class="reviewer">{{ review.reviewerName }}</span>
+                <span class="rating-stars">★ {{ review.rating | number:'1.1-1' }}</span>
+                <span class="date">{{ review.date | date:'mediumDate' }}</span>
+              </div>
+              <p class="comment">"{{ review.comment }}"</p>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="no-reviews">No reviews yet for this product.</p>
+      }
+    </section>
+  } @else {
+    <div class="loader">
+      <p>Loading...</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,55 @@
+<div class="login-container">
+  <div class="login-box">
+    <div class="login-header">
+      <h1 class="brand-title">SmartShop</h1>
+      <p class="brand-subtitle">Please sign in to your account</p>
+    </div>
+
+    <form (ngSubmit)="handleLoginClick()" class="login-form">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          placeholder="Enter username"
+          [formField]="loginForm.username"
+          class="form-input"
+        />
+        @if (loginForm.username().dirty() || loginForm.username().touched()) {
+          @for (error of loginForm.username().errors(); track error.message) {
+            <span class="error-message">{{ error.message }}</span>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="Enter password"
+          [formField]="loginForm.password"
+          class="form-input"
+        />
+        @if (loginForm.password().dirty() || loginForm.password().touched()) {
+          @for (error of loginForm.password().errors(); track error.message) {
+            <span class="error-message">{{ error.message }}</span>
+          }
+        }
+      </div>
+
+      <button 
+        [disabled]="progress() || loginForm().invalid()" 
+        type="submit" 
+        class="btn-submit"
+      >
+        @if (progress()) {
+          <span class="spinner"></span>
+          Signing in...
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+  </div>
+</div>

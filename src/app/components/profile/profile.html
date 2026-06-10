@@ -1,0 +1,54 @@
+<div class="profile-container">
+  @if (userDetails().id !== 0) {
+    <!-- Profile Header -->
+    <header class="profile-header">
+      <div class="avatar-wrapper">
+        @if (userDetails().image) {
+          <img [src]="userDetails().image" [alt]="userDetails().firstName" class="profile-avatar" />
+        } @else {
+          <div class="avatar-placeholder">
+            {{ userDetails().firstName.charAt(0) | uppercase }}
+          </div>
+        }
+      </div>
+      <h1 class="profile-name">
+        {{ userDetails().firstName }}
+        @if (userDetails().maidenName) {
+          <span class="maiden-name">({{ userDetails().maidenName }})</span>
+        }
+        {{ userDetails().lastName }}
+      </h1>
+      <p class="profile-subtitle">Personal Account Profile</p>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- Profile Details -->
+    <div class="profile-details">
+      <table class="details-table">
+        <tbody>
+          <tr>
+            <td class="detail-label">Email</td>
+            <td class="detail-value">{{ userDetails().email }}</td>
+          </tr>
+          <tr>
+            <td class="detail-label">Gender</td>
+            <td class="detail-value">{{ userDetails().gender | titlecase }}</td>
+          </tr>
+          <tr>
+            <td class="detail-label">Age</td>
+            <td class="detail-value">{{ userDetails().age }}</td>
+          </tr>
+          <tr>
+            <td class="detail-label">User ID</td>
+            <td class="detail-value">#{{ userDetails().id }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="loader">
+      <p>Loading profile details...</p>
+    </div>
+  }
+</div>
